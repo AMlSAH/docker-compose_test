@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Склады и запасы</title>
+</head>
+<body>
+    <h1>Склады</h1>
+    <ul>
+    {% for w in warehouses %}
+        <li>
+            <strong>{{ w.name }}</strong> ({{ w.address }})<br>
+            Запасы:
+            <ul>
+            {% for stock in w.stocks.all %}
+                <li>{{ stock.product_name }} - {{ stock.quantity }} шт. по {{ stock.price }} руб.</li>
+            {% empty %}
+                <li>Нет запасов</li>
+            {% endfor %}
+            </ul>
+        </li>
+    {% endfor %}
+    </ul>
+</body>
+</html>
